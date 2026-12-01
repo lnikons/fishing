@@ -72,7 +72,7 @@ namespace Fishing
 
         // Екран журналу (створюється в коді, а не в дизайнері)
         private readonly Panel pnlJournal = new Panel();
-        private readonly Panel pnlDevs = new Panel();          // екран «Розробники» (картка 34)
+        private readonly Panel pnlDevs = new Panel();          // додати 1 розробника
         private readonly Button btnDevs = new Button();
 
         // Стан гравця (модель бекенду Player): монети, поточна і відкриті локації, рівні покращень
