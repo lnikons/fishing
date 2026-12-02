@@ -2086,7 +2086,7 @@ namespace Fishing
             PixelRect(g, Nail, signX + 99, 0, 1, 3);
             DrawPixelPanel(g, ArtRect(signX, 3, 110, 16), PlankLight, Ink, Wood, PlankShade);
             DrawPixelString(g, "Розробники", TextTitle, Cream, ArtRect(signX, 3, 110, 16));
-            DrawPixelString(g, "Команда $win$", TextBody, Cream, new RectangleF(0, 20 * Px, width, 18));
+            DrawPixelString(g, "Розробили Никонюк Лев, Бичковський Тімур, Руденко Арсен", TextBody, Cream, new RectangleF(0, 20 * Px, width, 18));
 
             // Три картки в ряд по центру
             const float cardW = 116, cardH = 124, cardGap = 12, cardY = 40;
@@ -2691,6 +2691,11 @@ namespace Fishing
                 PixelRect(g, color, px, ay + trackH - fill, 4, fill);
                 PixelRect(g, FloatWhite, px, ay + trackH - fill, 4, 1);
             }
+        }
+
+        private void pnlGame_Paint_1(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

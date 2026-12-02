@@ -37,77 +37,85 @@
         {
             this.lblScore = new System.Windows.Forms.Label();
             this.pnlMenu = new System.Windows.Forms.Panel();
-            this.btnPlay = new System.Windows.Forms.Button();
-            this.btnJournal = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
+            this.btnJournal = new System.Windows.Forms.Button();
+            this.btnPlay = new System.Windows.Forms.Button();
             this.pnlGame = new System.Windows.Forms.Panel();
             this.pnlMenu.SuspendLayout();
             this.SuspendLayout();
-            //
+            // 
             // lblScore
-            //
+            // 
             this.lblScore.AutoSize = true;
-            this.lblScore.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblScore.Location = new System.Drawing.Point(12, 9);
+            this.lblScore.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this.lblScore.Location = new System.Drawing.Point(16, 11);
+            this.lblScore.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblScore.Name = "lblScore";
-            this.lblScore.Size = new System.Drawing.Size(120, 25);
+            this.lblScore.Size = new System.Drawing.Size(134, 32);
             this.lblScore.TabIndex = 0;
             this.lblScore.Text = "Монети: 0";
-            //
+            // 
             // pnlMenu
-            //
+            // 
             this.pnlMenu.Controls.Add(this.btnExit);
             this.pnlMenu.Controls.Add(this.btnJournal);
             this.pnlMenu.Controls.Add(this.btnPlay);
-            this.pnlMenu.Location = new System.Drawing.Point(0, 50);
+            this.pnlMenu.Location = new System.Drawing.Point(0, 62);
+            this.pnlMenu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlMenu.Name = "pnlMenu";
-            this.pnlMenu.Size = new System.Drawing.Size(800, 400);
+            this.pnlMenu.Size = new System.Drawing.Size(1067, 492);
             this.pnlMenu.TabIndex = 1;
-            //
-            // btnPlay
-            //
-            this.btnPlay.Location = new System.Drawing.Point(300, 100);
-            this.btnPlay.Name = "btnPlay";
-            this.btnPlay.Size = new System.Drawing.Size(200, 50);
-            this.btnPlay.TabIndex = 0;
-            this.btnPlay.Text = "Грати";
-            this.btnPlay.UseVisualStyleBackColor = true;
-            //
-            // btnJournal
-            //
-            this.btnJournal.Location = new System.Drawing.Point(300, 170);
-            this.btnJournal.Name = "btnJournal";
-            this.btnJournal.Size = new System.Drawing.Size(200, 50);
-            this.btnJournal.TabIndex = 1;
-            this.btnJournal.Text = "Журнал";
-            this.btnJournal.UseVisualStyleBackColor = true;
-            //
+            // 
             // btnExit
-            //
-            this.btnExit.Location = new System.Drawing.Point(300, 240);
+            // 
+            this.btnExit.Location = new System.Drawing.Point(400, 295);
+            this.btnExit.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(200, 50);
+            this.btnExit.Size = new System.Drawing.Size(267, 62);
             this.btnExit.TabIndex = 2;
             this.btnExit.Text = "Вихід";
             this.btnExit.UseVisualStyleBackColor = true;
-            //
+            // 
+            // btnJournal
+            // 
+            this.btnJournal.Location = new System.Drawing.Point(400, 209);
+            this.btnJournal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnJournal.Name = "btnJournal";
+            this.btnJournal.Size = new System.Drawing.Size(267, 62);
+            this.btnJournal.TabIndex = 1;
+            this.btnJournal.Text = "Журнал";
+            this.btnJournal.UseVisualStyleBackColor = true;
+            // 
+            // btnPlay
+            // 
+            this.btnPlay.Location = new System.Drawing.Point(400, 123);
+            this.btnPlay.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnPlay.Name = "btnPlay";
+            this.btnPlay.Size = new System.Drawing.Size(267, 62);
+            this.btnPlay.TabIndex = 0;
+            this.btnPlay.Text = "Грати";
+            this.btnPlay.UseVisualStyleBackColor = true;
+            // 
             // pnlGame
-            //
+            // 
             this.pnlGame.BackColor = System.Drawing.Color.LightBlue;
-            this.pnlGame.Location = new System.Drawing.Point(0, 50);
+            this.pnlGame.Location = new System.Drawing.Point(0, 62);
+            this.pnlGame.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlGame.Name = "pnlGame";
-            this.pnlGame.Size = new System.Drawing.Size(800, 400);
+            this.pnlGame.Size = new System.Drawing.Size(1067, 492);
             this.pnlGame.TabIndex = 2;
             this.pnlGame.Visible = false;
-            //
+            this.pnlGame.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlGame_Paint_1);
+            // 
             // Form1
-            //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1067, 554);
             this.Controls.Add(this.pnlGame);
             this.Controls.Add(this.pnlMenu);
             this.Controls.Add(this.lblScore);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Form1";
             this.Text = "Fishing";
             this.pnlMenu.ResumeLayout(false);
