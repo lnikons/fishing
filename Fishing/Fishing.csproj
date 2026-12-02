@@ -90,6 +90,9 @@
     <EmbeddedResource Include="Assets\Backgrounds\bg_sea.png">
       <LogicalName>Fishing.Assets.Backgrounds.bg_sea.png</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="Assets\Images\devs_photo.png">
+      <LogicalName>Fishing.Assets.Images.devs_photo.png</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Assets\Fish\fish_01_karas.png">
       <LogicalName>Fishing.Assets.Fish.fish_01_karas.png</LogicalName>
     </EmbeddedResource>
