@@ -74,6 +74,7 @@ namespace Fishing
         private readonly Panel pnlJournal = new Panel();
         private readonly Panel pnlDevs = new Panel();          // додати 1 розробника
         private readonly Button btnDevs = new Button();
+        private Image devsPhoto;                               // ілюстрація на екрані «Розробники» (картка 36)
 
         // Стан гравця (модель бекенду Player): монети, поточна і відкриті локації, рівні покращень
         private readonly Player player = new Player { Money = 0, CurrentLocationId = 1 };
@@ -725,6 +726,12 @@ namespace Fishing
                     loadedImages.Add(sprite);
                     loadedImages.Add(fishSilhouettes[fish.Id]);
                 }
+            }
+
+            devsPhoto = LoadEmbeddedImage("Fishing.Assets.Images.devs_photo");
+            if (devsPhoto != null)
+            {
+                loadedImages.Add(devsPhoto);
             }
 
             string[] backgroundNames = { "lake", "river", "sea" }; // Ставок, Річка, Море — у порядку Id локацій
@@ -2088,14 +2095,30 @@ namespace Fishing
             DrawPixelString(g, "Розробники", TextTitle, Cream, ArtRect(signX, 3, 110, 16));
             DrawPixelString(g, "Розробили Никонюк Лев, Бичковський Тімур, Руденко Арсен", TextBody, Cream, new RectangleF(0, 20 * Px, width, 18));
 
-            // Три картки в ряд по центру
-            const float cardW = 116, cardH = 124, cardGap = 12, cardY = 40;
-            float left = (float)Math.Round((aw - (Developers.Length * cardW + (Developers.Length - 1) * cardGap)) / 2);
+            // Ліворуч — піксельна ілюстрація в дерев'яній рамці, праворуч — рядок-картка на кожного розробника
+            const float photoW = 123, photoH = 69, frame = 3;
+            const float rowW = 238, rowH = 40, rowGap = 4, rowsY = 36;
+            float rowsH = Developers.Length * rowH + (Developers.Length - 1) * rowGap;
+            float left = (float)Math.Round((aw - (photoW + 2 * frame + 9 + rowW)) / 2);
+            float photoY = (float)Math.Round(rowsY + (rowsH - photoH - 2 * frame) / 2);
+            DrawPixelPanel(g, ArtRect(left, photoY, photoW + 2 * frame, photoH + 2 * frame), Wood, Ink, PlankLight, PlankShade);
+            if (devsPhoto != null)
+            {
+                var oldMode = g.InterpolationMode;
+                var oldOffset = g.PixelOffsetMode;
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+                g.DrawImage(devsPhoto, ArtRect(left + frame, photoY + frame, photoW, photoH));
+                g.InterpolationMode = oldMode;
+                g.PixelOffsetMode = oldOffset;
+            }
+
+            float rowX = left + photoW + 2 * frame + 9;
             for (int i = 0; i < Developers.Length; i++)
             {
                 var dev = Developers[i];
-                float ax = left + i * (cardW + cardGap);
-                DrawPixelPanel(g, ArtRect(ax, cardY, cardW, cardH), Parchment, WoodDark, FloatWhite, ParchmentDark);
+                float ry = rowsY + i * (rowH + rowGap);
+                DrawPixelPanel(g, ArtRect(rowX, ry, rowW, rowH), Parchment, WoodDark, FloatWhite, ParchmentDark);
 
                 var colors = new Dictionary<char, Brush>(ButtonIconColors)
                 {
@@ -2104,14 +2127,13 @@ namespace Fishing
                     ['p'] = Skin,
                     ['q'] = SkinShade,
                 };
-                const int portraitScale = 4;
-                float px = ax + (float)Math.Round((cardW - DevPortrait[0].Length * portraitScale) / 2);
-                PixelSpriteScaled(g, DevPortrait, colors, px, cardY + 10, portraitScale);
+                PixelSpriteScaled(g, DevPortrait, colors, rowX + 4, ry + 2, 3);
 
-                DrawPixelString(g, dev.Name, TextBody, CardText, ArtRect(ax + 2, cardY + 66, cardW - 4, 14), true);
-                DrawPixelString(g, dev.Role, TextBody, CardSubText, ArtRect(ax + 2, cardY + 86, cardW - 4, 26), true);
+                DrawPixelString(g, dev.Name, TextBody, CardText, (rowX + 46) * Px, (ry + 7) * Px);
+                DrawPixelString(g, dev.Role, TextBody, CardSubText, (rowX + 46) * Px, (ry + 22) * Px);
             }
 
+            float cardY = rowsY, cardH = rowsH;
             DrawPixelString(g, "Версія 1.1.0  ·  шрифт Tiny5, ліцензія OFL", TextBody, Cream,
                 new RectangleF(0, (cardY + cardH + 10) * Px, width, 20));
         }
